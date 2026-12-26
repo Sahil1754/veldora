@@ -1,0 +1,20 @@
+name: aetherdora
+
+services:
+  aetherdora-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aetherdora-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AETHERDORA_APP_NAME: AETHERDORA
+      AETHERDORA_VERSION: 0.1.0
+      AETHERDORA_HOST: 0.0.0.0
+      AETHERDORA_PORT: 8000
+      AETHERDORA_LOG_LEVEL: INFO
+    restart: unless-stopped

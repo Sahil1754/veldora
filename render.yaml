@@ -1,0 +1,28 @@
+# Render Blueprint — Free Permanent Cloud Hosting for AETHERDORA
+# Deploy at https://dashboard.render.com/blueprints to get a free https://<name>.onrender.com URL.
+services:
+  - type: web
+    name: aetherdora
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: AETHERDORA_APP_NAME
+        value: AETHERDORA
+      - key: AETHERDORA_VERSION
+        value: 0.7.0
+      - key: AETHERDORA_ENVIRONMENT
+        value: production
+      - key: AETHERDORA_HOST
+        value: 0.0.0.0
+      - key: AETHERDORA_PORT
+        value: "8000"
+      - key: AETHERDORA_LOG_LEVEL
+        value: INFO
+      - key: AETHERDORA_COOKIE_SECURE
+        value: "true"
+      - key: AETHERDORA_JWT_SECRET_KEY
+        generateValue: true
+      - key: AETHERDORA_DATABASE_URL
+        value: sqlite:///./aetherdora_db.sqlite3
